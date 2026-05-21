@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Primary favicon and PNG fallbacks (replace files in public/ as noted) -->
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+
+  <!-- Use logo-mark.png for Apple touch and PWA icons (replace public/logo192.png & public/logo512.png) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1724" />
+  <meta name="description" content="Mini Clovo — lightweight local delivery management built with React, Node and MongoDB." />
+
+  <title>Mini Clovo</title>
+
+  <!-- Optional: quick runtime favicon override to help during development (cache-bust) -->
+  <script>
+    (function () {
+      // Only run in development to help with caching while iterating.
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        try {
+          const preferred = '%PUBLIC_URL%/logo-mark.png';
+          const links = document.getElementsByTagName('link');
+          for (let i = 0; i < links.length; i++) {
+            const l = links[i];
+            if (l.rel && l.rel.indexOf('icon') !== -1) {
+              l.href = preferred + '?v=' + Date.now();
+            }
+          }
+          // If no icon link exists yet, create one
+          if (!document.querySelector('link[rel~="icon"]')) {
+            const link = document.createElement('link');
+            link.rel = 'icon';
+            link.href = preferred + '?v=' + Date.now();
+            document.getElementsByTagName('head')[0].appendChild(link);
+          }
+        } catch (e) {
+          // silent fallback
+        }
+      }
+    })();
+  </script>
+</head>
+
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+</body>
+</html>
